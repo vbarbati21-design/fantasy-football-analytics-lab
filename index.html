@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fantasy Football Analytics Lab — a personal, non-commercial fantasy football analytics and draft research project.">
+  <title>Fantasy Football Analytics Lab</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#121b2e;
+      --panel2:#17233a;
+      --text:#f4f7fb;
+      --muted:#aebbd0;
+      --accent:#55d68b;
+      --accent2:#7bc9ff;
+      --line:#263652;
+      --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(123,201,255,.12), transparent 32%),
+        radial-gradient(circle at 10% 20%, rgba(85,214,139,.10), transparent 28%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--accent2)}
+    .wrap{max-width:var(--max);margin:auto;padding:0 24px}
+    nav{
+      position:sticky;top:0;z-index:10;
+      background:rgba(11,18,32,.9);backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+    .brand{font-weight:800;letter-spacing:.2px}
+    .navlinks{display:flex;gap:20px;font-size:.94rem}
+    .navlinks a{text-decoration:none;color:var(--muted)}
+    .hero{padding:96px 0 74px}
+    .kicker{
+      display:inline-block;padding:6px 10px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03);border-radius:999px;color:var(--accent);
+      font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase
+    }
+    h1{font-size:clamp(2.7rem,7vw,5.4rem);line-height:.96;margin:22px 0 24px;max-width:900px}
+    .lead{font-size:clamp(1.08rem,2vw,1.34rem);color:var(--muted);max-width:820px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{
+      display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;
+      font-weight:750;border:1px solid var(--line)
+    }
+    .btn.primary{background:var(--accent);color:#07130d;border-color:var(--accent)}
+    .btn.secondary{color:var(--text);background:rgba(255,255,255,.03)}
+    section{padding:54px 0}
+    .eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.8rem}
+    h2{font-size:clamp(1.9rem,4vw,3rem);margin:8px 0 18px}
+    .sub{color:var(--muted);max-width:800px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .card{
+      background:linear-gradient(180deg,var(--panel2),var(--panel));
+      border:1px solid var(--line);border-radius:16px;padding:22px
+    }
+    .card h3{margin:0 0 8px;font-size:1.05rem}
+    .card p{margin:0;color:var(--muted);font-size:.96rem}
+    .stack{
+      border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:26px
+    }
+    .row{
+      display:grid;grid-template-columns:190px 1fr;gap:20px;padding:18px 20px;
+      border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)
+    }
+    .row:last-child{border-bottom:0}
+    .row strong{color:var(--text)}
+    .row span{color:var(--muted)}
+    .notice{
+      margin-top:26px;padding:18px 20px;border-left:4px solid var(--accent);
+      background:rgba(85,214,139,.07);border-radius:8px;color:#dceee4
+    }
+    footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 48px;color:var(--muted);font-size:.9rem}
+    @media(max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr;gap:4px}
+      .navlinks{display:none}
+      .hero{padding-top:70px}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <div class="brand">Fantasy Football Analytics Lab</div>
+      <div class="navlinks">
+        <a href="#project">Project</a>
+        <a href="#methods">Methods</a>
+        <a href="#privacy">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <span class="kicker">2026 Personal Analytics Project</span>
+        <h1>Better fantasy decisions through better data.</h1>
+        <p class="lead">
+          Fantasy Football Analytics Lab is a personal, non-commercial research project focused on
+          building transparent, data-driven tools for fantasy football draft preparation, player evaluation,
+          auction values, and league-specific decision support.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#project">View the project</a>
+          <a class="btn secondary" href="#privacy">Privacy & data use</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="project">
+      <div class="wrap">
+        <div class="eyebrow">What it does</div>
+        <h2>One research layer across multiple fantasy formats.</h2>
+        <p class="sub">
+          The project combines historical NFL performance, advanced player usage, team context,
+          fantasy market information, and user-authorized league data to support draft and roster decisions.
+          The initial 2026 focus is full-PPR redraft analysis.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>Player Evaluation</h3>
+            <p>Opportunity, efficiency, routes, target earning, rushing workload, red-zone usage, injuries, and team context.</p>
+          </article>
+          <article class="card">
+            <h3>Draft Market Analysis</h3>
+            <p>Platform-specific ADP, auction values, expert consensus, and market movement compared with independent projections.</p>
+          </article>
+          <article class="card">
+            <h3>League-Specific Values</h3>
+            <p>Custom roster settings, replacement levels, scarcity, and auction-budget logic for deeper leagues.</p>
+          </article>
+          <article class="card">
+            <h3>Sleepers & Bust Risk</h3>
+            <p>Model-driven identification of players whose projected opportunity or risk differs materially from market price.</p>
+          </article>
+          <article class="card">
+            <h3>Rookie Analysis</h3>
+            <p>Draft capital, athletic profile, college production, projected role, depth chart, and opportunity.</p>
+          </article>
+          <article class="card">
+            <h3>Team Environment</h3>
+            <p>Strength of schedule, offensive line, coaching changes, pace, passing tendency, and vacated opportunities.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="methods">
+      <div class="wrap">
+        <div class="eyebrow">Research approach</div>
+        <h2>Data first, rankings second.</h2>
+        <p class="sub">
+          The model is designed to keep raw football performance, projected 2026 environment, and fantasy-market
+          information separate so that rankings and auction values can be tested and explained.
+        </p>
+        <div class="stack">
+          <div class="row"><strong>Historical Performance</strong><span>Play-by-play, player usage, efficiency, scoring, and team-level context.</span></div>
+          <div class="row"><strong>2026 Environment</strong><span>Rosters, coaching, injuries, offensive line, schedule, depth charts, and vacated opportunity.</span></div>
+          <div class="row"><strong>Fantasy Markets</strong><span>ADP, auction values, expert consensus, projections, and other market-based expectations.</span></div>
+          <div class="row"><strong>League Context</strong><span>Scoring, roster construction, replacement levels, positional scarcity, and custom auction budgets.</span></div>
+        </div>
+        <div class="notice">
+          This is an independent personal analytics project. It is not affiliated with, endorsed by,
+          or operated by the NFL or any fantasy sports platform.
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="eyebrow">Privacy & data use</div>
+        <h2>Personal research, authorized access.</h2>
+        <p class="sub">
+          This website does not collect account credentials, sell user data, or provide a public commercial service.
+          Any fantasy-platform account data used by the project is intended to be accessed only through authorized
+          interfaces and with the account holder's permission. Credentials and API secrets are not published on this site.
+        </p>
+        <div class="stack">
+          <div class="row"><strong>Purpose</strong><span>Personal fantasy football analytics and draft research.</span></div>
+          <div class="row"><strong>Commercial use</strong><span>None. The project is not offered as a paid product or data resale service.</span></div>
+          <div class="row"><strong>Credentials</strong><span>OAuth tokens, API keys, passwords, and secrets are never displayed publicly.</span></div>
+          <div class="row"><strong>Third-party data</strong><span>Third-party data is used only in accordance with the applicable provider's permissions and terms.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 Fantasy Football Analytics Lab · Independent personal research project
+    </div>
+  </footer>
+</body>
+</html>
